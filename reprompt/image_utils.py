@@ -44,6 +44,28 @@ def resize_and_encode_base64(path: str, max_side: int = 1024, quality: int = 90)
         return EncodedImage(b64=b64, width=w2, height=h2)
 
 
+def sha256_bytes(data: bytes) -> str:
+    h = hashlib.sha256()
+    h.update(data)
+    return h.hexdigest()
+
+
+def resize_and_encode_base64_from_bytes(data: bytes, max_side: int = 1024, quality: int = 90) -> EncodedImage:
+    """Same as resize_and_encode_base64 but from raw bytes."""
+    with Image.open(io.BytesIO(data)) as img:
+        img = img.convert("RGB")
+        w, h = img.size
+        if max(w, h) > max_side:
+            img.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
+        buffered = io.BytesIO()
+        img.save(buffered, format="JPEG", quality=quality)
+        import base64
+
+        b64 = base64.b64encode(buffered.getvalue()).decode("utf-8")
+        w2, h2 = img.size
+        return EncodedImage(b64=b64, width=w2, height=h2)
+
+
 def smart_bucket(width: int, height: int) -> Tuple[int, int, str]:
     """Map aspect to a small set of sizes useful for downstream generators.
 
@@ -57,4 +79,3 @@ def smart_bucket(width: int, height: int) -> Tuple[int, int, str]:
     elif ratio < 0.9:
         return 896, 1152, "portrait"
     return 1024, 1024, "square"
-

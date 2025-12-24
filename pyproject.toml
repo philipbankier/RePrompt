@@ -16,8 +16,11 @@ dependencies = [
   "Pillow>=10.0.0",
   "tqdm>=4.66.0",
   "pydantic>=2.5.0",
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.0",
+  "python-multipart>=0.0.9",
 ]
 
 [project.scripts]
 reprompt = "reprompt.cli:app"
-
+reprompt-web = "reprompt.webapp:run"

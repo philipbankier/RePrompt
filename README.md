@@ -62,3 +62,15 @@ Paste `prompt_json` directly into Banana Pro’s prompt box (it is robust to JSO
 
 MIT
 
+## Web App
+
+Launch a small local web UI:
+
+```bash
+reprompt-web
+# open http://127.0.0.1:8765
+```
+
+- Paste your LM Studio URL and model if different from defaults.
+- Drop one or more images; get JSON prompt (Banana Pro) and a text fallback.
+
