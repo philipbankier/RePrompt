@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reprompt"
+version = "0.1.0"
+description = "Local VLM-powered image-to-prompt CLI for model-specific image regeneration"
+authors = [{name="RePrompt authors"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "typer>=0.12.3",
+  "requests>=2.31.0",
+  "Pillow>=10.0.0",
+  "tqdm>=4.66.0",
+  "pydantic>=2.5.0",
+]
+
+[project.scripts]
+reprompt = "reprompt.cli:app"
+
